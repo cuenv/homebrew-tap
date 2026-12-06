@@ -1,1 +1,42 @@
-Y2xhc3MgQ3VlbnYgPCBGb3JtdWxhCiAgZGVzYyAiTW9kZXJuIGFwcGxpY2F0aW9uIGJ1aWxkIHRvb2xjaGFpbiB3aXRoIHR5cGVkIGVudmlyb25tZW50cyBhbmQgQ1VFLXBvd2VyZWQgdGFzayBvcmNoZXN0cmF0aW9uIgogIGhvbWVwYWdlICJodHRwczovL2dpdGh1Yi5jb20vY3VlbnYvY3VlbnYiCiAgdmVyc2lvbiAiMC44Mi4wIgogIGxpY2Vuc2UgIkFHUEwtMy4wLW9yLWxhdGVyIgoKICBvbl9tYWNvcyBkbwogICAgb25fYXJtIGRvCiAgICAgIHVybCAiaHR0cHM6Ly9naXRodWIuY29tL2N1ZW52L2N1ZW52L3JlbGVhc2VzL2Rvd25sb2FkLzAuODIuMC9jdWVudi1kYXJ3aW4tYXJtNjQiCiAgICAgIHNoYTI1NiAiNWZlOWFhNjgzMDQzNjBiYThiODE2ZmM3ZjBjYWFkOThiODlhYjZmOWE0MzkzYTFlOTFiNzY5ZjIyNmFkNTBhNCIKICAgIGVuZAogIGVuZAoKICBvbl9saW51eCBkbwogICAgb25fYXJtIGRvCiAgICAgIHVybCAiaHR0cHM6Ly9naXRodWIuY29tL2N1ZW52L2N1ZW52L3JlbGVhc2VzL2Rvd25sb2FkLzAuODIuMC9jdWVudi1saW51eC1hcm02NCIKICAgICAgc2hhMjU2ICI5YTQxYzI0YjY1OGNkNzZlM2Y2YzU4M2ZjOGU5MTE5ZjNiOWUxZGVhMzAxZDU3NWU2M2YwMzIzZDUwNmJjODNiIgogICAgZW5kCiAgICBvbl9pbnRlbCBkbwogICAgICB1cmwgImh0dHBzOi8vZ2l0aHViLmNvbS9jdWVudi9jdWVudi9yZWxlYXNlcy9kb3dubG9hZC8wLjgyLjAvY3VlbnYtbGludXgteDY0IgogICAgICBzaGEyNTYgIjU0M2QzMzAzMmIxYzg2ZjQ3MzdlODI2MTU5ZGMyMDE3ODBkYWJmYWVhYjdkMjNiZDAyM2M5NGYwMTRhMzA0YmQiCiAgICBlbmQKICBlbmQKCiAgZGVmIGluc3RhbGwKICAgIGJpbmFyeSA9IGlmIE9TLm1hYz8gJiYgSGFyZHdhcmU6OkNQVS5hcm0/CiAgICAgICJjdWVudi1kYXJ3aW4tYXJtNjQiCiAgICBlbHNpZiBPUy5saW51eD8gJiYgSGFyZHdhcmU6OkNQVS5pbnRlbD8KICAgICAgImN1ZW52LWxpbnV4LXg2NCIKICAgIGVsc2lmIE9TLmxpbnV4PyAmJiBIYXJkd2FyZTo6Q1BVLmFybT8KICAgICAgImN1ZW52LWxpbnV4LWFybTY0IgogICAgZWxzZQogICAgICBvZGllICJVbnN1cHBvcnRlZCBwbGF0Zm9ybSIKICAgIGVuZAogICAgYmluLmluc3RhbGwgYmluYXJ5ID0+ICJjdWVudiIKICBlbmQKCiAgdGVzdCBkbwogICAgYXNzZXJ0X21hdGNoIHZlcnNpb24udG9fcywgc2hlbGxfb3V0cHV0KCIje2Jpbn0vY3VlbnYgLS12ZXJzaW9uIikKICBlbmQKZW5kCg==
+class Cuenv < Formula
+  desc "Modern application build toolchain with typed environments and CUE-powered task orchestration"
+  homepage "https://github.com/cuenv/cuenv"
+  version "0.82.0"
+  license "AGPL-3.0-or-later"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/cuenv/cuenv/releases/download/0.82.0/cuenv-darwin-arm64"
+      sha256 "5fe9aa68304360ba8b816fc7f0caad98b89ab6f9a4393a1e91b769f226ad50a4"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/cuenv/cuenv/releases/download/0.82.0/cuenv-linux-x64"
+      sha256 "543d33032b1c86f4737e826159dc201780dabfaeab7d23bd023c94f014a304bd"
+    end
+
+    on_arm do
+      url "https://github.com/cuenv/cuenv/releases/download/0.82.0/cuenv-linux-arm64"
+      sha256 "9a41c24b658cd76e3f6c583fc8e9119f3b9e1dea301d575e63f0323d506bc83b"
+    end
+  end
+
+  def install
+    binary = if OS.mac? && Hardware::CPU.arm?
+      "cuenv-darwin-arm64"
+    elsif OS.linux? && Hardware::CPU.intel?
+      "cuenv-linux-x64"
+    elsif OS.linux? && Hardware::CPU.arm?
+      "cuenv-linux-arm64"
+    else
+      odie "Unsupported platform"
+    end
+    bin.install binary => "cuenv"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/cuenv --version")
+  end
+end
