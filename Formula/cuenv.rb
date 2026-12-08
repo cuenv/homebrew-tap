@@ -1,24 +1,24 @@
 class Cuenv < Formula
   desc "Modern application build toolchain with typed environments and CUE-powered task orchestration"
   homepage "https://github.com/cuenv/cuenv"
-  version "0.86.0"
+  version "0.87.0"
   license "AGPL-3.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/cuenv/cuenv/releases/download/0.86.0/cuenv-darwin-arm64"
-      sha256 "216d47ba2d3e120af90decc5deadeedd4c59dc47762a150ebbc53fd990e5180e"
+      url "https://github.com/cuenv/cuenv/releases/download/0.87.0/cuenv-darwin-arm64"
+      sha256 "959b9d9111f5e70dc90a794236797d91532c755132a1c8313d1afaf8c6604e7a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cuenv/cuenv/releases/download/0.86.0/cuenv-linux-arm64"
-      sha256 "bc2b0813ef891ce90755556c6c1885b9b2114a2d7b1ae6e8bcb9844f8630fcf0"
+      url "https://github.com/cuenv/cuenv/releases/download/0.87.0/cuenv-linux-arm64"
+      sha256 "101dc94e1c9ecf036ec9fc0391c830ed94443e97955f00ee6912d609425ca61d"
     end
     on_intel do
-      url "https://github.com/cuenv/cuenv/releases/download/0.86.0/cuenv-linux-x64"
-      sha256 "e4e22e8c5bbca8a970660f2ca93e01347b0b9b898924755cf921679c245c675a"
+      url "https://github.com/cuenv/cuenv/releases/download/0.87.0/cuenv-linux-x64"
+      sha256 "8fc8aac3b6b4f15fa3bca282950ec4f7e105f7e83b7eba3647d28e271cc74abf"
     end
   end
 
